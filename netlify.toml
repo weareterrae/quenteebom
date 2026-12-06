@@ -92,3 +92,9 @@
   for = "/assets/font/*"
   [headers.values]
     Cache-Control = "public, max-age=2592000"
+
+# Página interna da logística (app dos motoristas): fora dos motores de busca.
+[[headers]]
+  for = "/logistica.motoristas/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
