@@ -236,9 +236,9 @@ footer{margin:92px 0 0;padding:36px 0 64px;border-top:3px solid var(--ameixa);co
       <div class="hora">2 · NO CAIS</div>
       <h3>Aceitar a carga</h3>
       <div class="tres">
-        <div><b>O conferente</b><p>Marca o carregamento como já faz hoje: cais, viatura, encomendas, caixas contadas. O ecrã dele mostra a ordem de carga: a última entrega da rota entra primeiro e fica ao fundo, a primeira fica à porta.</p></div>
+        <div><b>O conferente</b><p>Marca o carregamento como já faz hoje: cais, viatura, encomendas, caixas contadas. Passa a contar também as paletes que seguem: sem esse número a carga não fecha. O ecrã dele mostra a ordem de carga: a última entrega da rota entra primeiro e fica ao fundo, a primeira fica à porta.</p></div>
         <div><b>O motorista</b><p>Só depois de o conferente fechar, conta ele as caixas de cada factura e as paletes. Não vê o número do conferente.</p></div>
-        <div><b>O que fica controlado</b><p>Duas contagens às cegas. Se não baterem, a diferença fica escrita antes de a viatura sair do portão, com os dois nomes. A partir do «Aceito», a mercadoria é do motorista.</p></div>
+        <div><b>O que fica controlado</b><p>Duas contagens às cegas, das caixas e das paletes. Se não baterem, a diferença fica escrita antes de a viatura sair do portão, com os dois nomes. A partir do «Aceito», a mercadoria é do motorista.</p></div>
       </div>
     </div>
   </article>
@@ -308,7 +308,7 @@ footer{margin:92px 0 0;padding:36px 0 64px;border-top:3px solid var(--ameixa);co
       <h3>Fechar a entrega</h3>
       <div class="tres">
         <div><b>O motorista</b><p>Escolhe um de quatro desfechos. Escreve as caixas que ficaram, as paletes que deixou e as que trouxe. Se algo não bateu com a factura, escreve a divergência no telefone e escreve a mesma no duplicado.</p></div>
-        <div><b>A aplicação</b><p>Recusa uma entrega em parte ou uma devolução sem a divergência escrita e sem a confirmação de que ficou também no duplicado. Uma entrega fechada não se reabre no telefone.</p></div>
+        <div><b>A aplicação</b><p>Não fecha nenhuma entrega sem resposta: ou «Sem divergências», ou o que não bateu, escrito e confirmado no duplicado. Na entrega em parte e na devolução o texto é obrigatório. Uma entrega fechada não se reabre no telefone.</p></div>
         <div><b>O que fica controlado</b><p>A divergência aparece no quadro no próprio dia, pelas palavras do motorista, e o cliente assinou por cima dela. E nasce a conta de paletes de cada cliente: quantas tem nossas e há quanto tempo.</p></div>
       </div>
     </div>
@@ -316,12 +316,12 @@ footer{margin:92px 0 0;padding:36px 0 64px;border-top:3px solid var(--ameixa);co
 
   <article class="momento entra">
     <div class="tel"><div class="ecra"><div class="corpo">
-      <div class="tt" style="font-size:16px">Assinado nos dois lados</div>
-      <p style="margin:0 0 8px;color:var(--suave);font-size:10.5px">Supermercado B, Talatona. 16 caixas, factura 1005.</p>
+      <div class="tt" style="font-size:16px;margin-bottom:8px">Supermercado B, Talatona</div>
       <div class="cp v">Recebeu: Ana (armazém)</div>
+      <div class="lin" style="display:block;font-size:10.5px;border:2px solid #e3d5dc"><b>Quem recebeu lê e assina:</b> recebi 16 de 18 caixas da factura 1005. <b style="color:#b3261e">Divergência: 2 caixas de pão de forma amolgadas.</b></div>
       <div class="rot">1. Quem recebeu assina aqui</div>
-      <div style="background:#fff;border:2px solid #e3d5dc;border-radius:13px;height:120px;margin-bottom:4px;position:relative"><svg viewBox="0 0 230 110" style="width:100%;height:100%"><path d="M22 78 C36 30 52 30 50 66 C48 92 70 40 84 52 C96 62 86 84 104 70 C118 58 122 40 134 62 C142 76 152 60 166 58 C182 56 190 70 208 50" fill="none" stroke="#2b1423" stroke-width="2.6" stroke-linecap="round"/><path d="M20 94 H210" stroke="#cdb8c3" stroke-width="1" stroke-dasharray="3 4"/></svg></div>
-      <p style="margin:0 0 9px;text-align:right;font-size:10px;color:var(--suave);font-weight:700">Limpar</p>
+      <div style="background:#fff;border:2px solid #e3d5dc;border-radius:13px;height:74px;margin-bottom:2px;position:relative"><svg viewBox="0 0 230 110" style="width:100%;height:100%"><path d="M22 78 C36 30 52 30 50 66 C48 92 70 40 84 52 C96 62 86 84 104 70 C118 58 122 40 134 62 C142 76 152 60 166 58 C182 56 190 70 208 50" fill="none" stroke="#2b1423" stroke-width="2.6" stroke-linecap="round"/><path d="M20 94 H210" stroke="#cdb8c3" stroke-width="1" stroke-dasharray="3 4"/></svg></div>
+      <p style="margin:0 0 5px;text-align:right;font-size:10px;color:var(--suave);font-weight:700">Limpar</p>
       <div class="rot">2. Foto do duplicado da factura assinado</div>
       <div class="ft"><u>✓</u><span><b>Duplicado fotografado</b><br>Com a assinatura e a divergência</span></div>
       <div class="bt fx">Fechar esta entrega</div>
@@ -330,7 +330,7 @@ footer{margin:92px 0 0;padding:36px 0 64px;border-top:3px solid var(--ameixa);co
       <div class="hora">6 · ANTES DE SAIR DO CLIENTE</div>
       <h3>Assinar nos dois lados</h3>
       <div class="tres">
-        <div><b>O cliente</b><p>Assina duas vezes: com o dedo no telefone do motorista e à caneta no duplicado da factura, que volta para a fábrica.</p></div>
+        <div><b>O cliente</b><p>Lê no telefone o que está a assinar, as caixas recebidas e a divergência, e assina duas vezes: com o dedo no telefone e à caneta no duplicado da factura, que volta para a fábrica.</p></div>
         <div><b>A aplicação</b><p>Não fecha uma entrega com mercadoria sem o nome de quem recebeu, a assinatura no telefone e a foto do duplicado assinado. As três ficam guardadas com a hora e a posição.</p></div>
         <div><b>O que fica controlado</b><p>Cada entrega tem a prova nos dois lados e tu abres as duas no quadro. Se o papel se perder, a foto existe. Se o cliente contestar, a assinatura dele está lá.</p></div>
       </div>
@@ -376,8 +376,8 @@ footer{margin:92px 0 0;padding:36px 0 64px;border-top:3px solid var(--ameixa);co
       <h3>Fechar o dia</h3>
       <div class="tres">
         <div><b>O motorista</b><p>Vê o que, pelas contas dele, tem de voltar. Escreve as caixas e as paletes que entrega no armazém, os quilómetros finais, e fotografa o painel.</p></div>
-        <div><b>A aplicação</b><p>Faz a conta da viatura. Se faltar uma caixa ou uma palete, ou ficar uma entrega por registar, o dia fecha na mesma e o aviso fica escrito.</p></div>
-        <div><b>O que fica controlado</b><p>No exemplo ao lado saíram 5 paletes, ficaram 2 no cliente e veio 1 vazia: deviam voltar 4 e voltaram 3. Falta uma, e sabe-se em que viatura, em que dia e com quem.</p></div>
+        <div><b>O conferente</b><p>Conta as caixas e as paletes que a viatura traz e regista em Carregamentos, sem ver o que o motorista declarou. A app faz a conta: se faltar uma caixa ou uma palete, o dia fecha na mesma e o aviso fica escrito.</p></div>
+        <div><b>O que fica controlado</b><p>No exemplo ao lado saíram 5 paletes, ficaram 2 no cliente e veio 1 vazia: deviam voltar 4 e voltaram 3. Falta uma, e sabe-se em que viatura, em que dia e com quem. Três números têm de bater: a conta do dia, o motorista e o conferente.</p></div>
       </div>
     </div>
   </article>
@@ -412,7 +412,7 @@ footer{margin:92px 0 0;padding:36px 0 64px;border-top:3px solid var(--ameixa);co
       <div class="barra"><i style="width:100%"></i></div>
       <div><b>7 de 7</b> entregas, a última às 14:40</div>
       <dl><dt>Caixas</dt><dd>88 saíram, 86 entregues, 2 voltaram</dd><dt>Paletes</dt><dd>5 saíram, 2 deixadas, 1 recolhida, 3 voltaram</dd></dl>
-      <ul><li>Falta 1 palete no regresso</li><li>Registou a 1 240 m do ponto de entrega</li></ul>
+      <div>Regresso contado pelo conferente: 2 caixas, 3 paletes</div><ul><li>Paletes no regresso: o conferente contou 3, a conta diz que deviam voltar 4</li><li>Registou a 1 240 m do ponto de entrega</li></ul>
     </div>
   </div>
 
@@ -420,8 +420,8 @@ footer{margin:92px 0 0;padding:36px 0 64px;border-top:3px solid var(--ameixa);co
     <thead><tr><th>O motorista diz</th><th>Compara-se com</th><th>Estado</th></tr></thead>
     <tbody>
       <tr><td>«Cheguei ao cliente»</td><td>O ponto de entrega no mapa e a posição da viatura no GPS</td><td>Ponto de entrega: feito. GPS da viatura: a seguir</td></tr>
-      <tr><td>Caixas recebidas</td><td>A contagem do conferente</td><td>Feito</td></tr>
-      <tr><td>Caixas e paletes no regresso</td><td>O que saiu menos o que ficou nos clientes</td><td>Feito. Falta o conferente confirmar o que voltou</td></tr>
+      <tr><td>Caixas e paletes recebidas</td><td>A contagem do conferente, feita às cegas</td><td>Feito</td></tr>
+      <tr><td>Caixas e paletes no regresso</td><td>O que saiu menos o que ficou nos clientes</td><td>Feito. O conferente conta o regresso e o quadro compara os três números</td></tr>
       <tr><td>Quilómetros do painel</td><td>O último registo da viatura e os quilómetros do GPS</td><td>Último registo: feito. GPS: a seguir</td></tr>
       <tr><td>Abastecimento</td><td>O ficheiro diário da Total</td><td>A seguir</td></tr>
       <tr><td>Entrega assinada pelo cliente</td><td>A assinatura no telefone e a foto do duplicado da factura assinado</td><td>Feito. Falta cruzar com o papel arquivado pelo Customer Service</td></tr>
