@@ -190,7 +190,7 @@ footer{margin:92px 0 0;padding:36px 0 64px;border-top:3px solid var(--ameixa);co
 
 <section class="wrap">
   <div class="kick entra" style="color:var(--laranja)">O dia, do portão ao fecho</div>
-  <h2 class="sec-t entra">Sete momentos. Em cada um, um ecrã e um botão.</h2>
+  <h2 class="sec-t entra">Oito momentos. Em cada um, um ecrã e um botão.</h2>
   <p class="sec-s entra">Os ecrãs abaixo são os da aplicação, com dados de exemplo. Letra grande e botões largos, para usar com uma mão e ao sol.</p>
 
   <div>
@@ -236,7 +236,7 @@ footer{margin:92px 0 0;padding:36px 0 64px;border-top:3px solid var(--ameixa);co
       <div class="hora">2 · NO CAIS</div>
       <h3>Aceitar a carga</h3>
       <div class="tres">
-        <div><b>O conferente</b><p>Marca o carregamento como já faz hoje: cais, viatura, encomendas, caixas contadas.</p></div>
+        <div><b>O conferente</b><p>Marca o carregamento como já faz hoje: cais, viatura, encomendas, caixas contadas. O ecrã dele mostra a ordem de carga: a última entrega da rota entra primeiro e fica ao fundo, a primeira fica à porta.</p></div>
         <div><b>O motorista</b><p>Só depois de o conferente fechar, conta ele as caixas de cada factura e as paletes. Não vê o número do conferente.</p></div>
         <div><b>O que fica controlado</b><p>Duas contagens às cegas. Se não baterem, a diferença fica escrita antes de a viatura sair do portão, com os dois nomes. A partir do «Aceito», a mercadoria é do motorista.</p></div>
       </div>
@@ -249,9 +249,9 @@ footer{margin:92px 0 0;padding:36px 0 64px;border-top:3px solid var(--ameixa);co
       <svg viewBox="0 0 300 160"><path d="M20 150 A130 130 0 0 1 280 150" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/><circle cx="20" cy="150" r="15" fill="#F6C440"/><text x="150" y="114" text-anchor="middle" fill="#fff" font-size="54" font-weight="800" font-family="Rockwell,Georgia,serif">0<tspan font-size="26" fill-opacity=".6"> / 10</tspan></text><text x="150" y="142" text-anchor="middle" fill="#fff" fill-opacity=".7" font-size="13" letter-spacing="2">ENTREGAS FEITAS</text></svg></div>
       <div class="corpo">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span class="rot" style="margin:0">Pela ordem sugerida</span><span class="bt2" style="padding:5px 9px;font-size:10px">Rota no mapa</span></div>
-        <div class="lin prox"><span class="num">1</span><span><b>Supermercado A, Viana</b><span class="s">24 caixas, factura 1001</span><span class="j">Recebe das 07:00 às 09:00</span></span></div>
-        <div class="lin"><span class="num">2</span><span><b>Pastelaria D, Zango</b><span class="s">6 caixas, factura 1002</span></span></div>
-        <div class="lin"><span class="num">3</span><span><b>Loja E, Benfica</b><span class="s">10 caixas, factura 1003</span><span class="s">Ainda sem ponto no mapa</span></span></div>
+        <div class="lin prox"><span class="num">1</span><span><b>Supermercado A, Viana</b><span class="s">24 caixas, factura 1001</span><span class="j">Recebe das 07:00 às 09:00 · prevista 07:25</span></span></div>
+        <div class="lin"><span class="num">2</span><span><b>Pastelaria D, Zango</b><span class="s">6 caixas, factura 1002</span><span class="s">Prevista às 08:10</span></span></div>
+        <div class="lin"><span class="num">3</span><span><b>Loja E, Benfica</b><span class="s">10 caixas, factura 1003</span><span class="j" style="color:#b3261e">Fecha às 09:00 · prevista 09:20, 20 min depois</span></span></div>
         <div class="bt fx">Próxima entrega</div>
       </div>
     </div></div>
@@ -260,8 +260,8 @@ footer{margin:92px 0 0;padding:36px 0 64px;border-top:3px solid var(--ameixa);co
       <h3>A rota do dia</h3>
       <div class="tres">
         <div><b>O motorista</b><p>Vê as entregas pela ordem em que as deve fazer e abre o Google Maps com as paragens todas e o trânsito do momento.</p></div>
-        <div><b>A aplicação</b><p>Ordena pela distância e põe à frente o cliente cuja janela de entrega fecha mais cedo. Usa os pontos que o GPS das viaturas já aprendeu: 129 pontos de 85 clientes.</p></div>
-        <div><b>O que fica controlado</b><p>A rota deixa de estar na cabeça de cada um. As janelas de entrega escrevem-se uma vez, por ponto, e valem para todos os motoristas.</p></div>
+        <div><b>A aplicação</b><p>Ordena pela distância e põe à frente o cliente cuja janela fecha mais cedo. Calcula a hora prevista de chegada a cada um: a distância entre os pontos, a hora de ponta e 27 minutos parados por cliente, que é o que o GPS mediu em 97 visitas.</p></div>
+        <div><b>O que fica controlado</b><p>A rota deixa de estar na cabeça de cada um. Quando uma entrega já não chega antes de a janela fechar, o motorista vê a vermelho e tu vês no quadro, a tempo de ligar ao cliente.</p></div>
       </div>
     </div>
   </article>
@@ -299,17 +299,40 @@ footer{margin:92px 0 0;padding:36px 0 64px;border-top:3px solid var(--ameixa);co
         <div style="display:flex;justify-content:space-between;padding:2px 0"><span>Paletes que deixaste</span><b>2</b></div>
         <div style="display:flex;justify-content:space-between;padding:2px 0"><span>Paletes vazias que trouxeste</span><b>1</b></div>
       </div>
-      <div class="cp v">Recebeu: Ana (armazém)</div>
-      <div class="ft"><u>+</u><span><b>Foto da guia assinada</b></span></div>
-      <div class="bt fx">Fechar esta entrega</div>
+      <div class="rot" style="margin-top:8px">O que não bateu com a factura</div>
+      <div class="cp v" style="font-weight:600">2 caixas de pão de forma amolgadas, voltaram na viatura</div>
+      <div class="lin" style="font-size:10.5px;align-items:center"><span class="num" style="border-radius:6px">✓</span><span>Escrevi a mesma divergência no duplicado da factura</span></div>
     </div></div></div>
     <div>
       <div class="hora">5 · DEPOIS DE DESCARREGAR</div>
       <h3>Fechar a entrega</h3>
       <div class="tres">
-        <div><b>O motorista</b><p>Escolhe um de quatro desfechos. Escreve as caixas que ficaram, o motivo se voltou alguma, as paletes que deixou e as que trouxe, quem recebeu. Fotografa a guia assinada.</p></div>
-        <div><b>A aplicação</b><p>Recusa uma entrega em parte sem motivo. Assinala a que foi fechada sem foto da guia ou sem posição. Uma entrega fechada não se reabre no telefone.</p></div>
-        <div><b>O que fica controlado</b><p>O estado da entrega e a factura entregue ficam conhecidos no próprio dia, com a foto da guia. E nasce a conta de paletes de cada cliente: quantas tem nossas e há quanto tempo.</p></div>
+        <div><b>O motorista</b><p>Escolhe um de quatro desfechos. Escreve as caixas que ficaram, as paletes que deixou e as que trouxe. Se algo não bateu com a factura, escreve a divergência no telefone e escreve a mesma no duplicado.</p></div>
+        <div><b>A aplicação</b><p>Recusa uma entrega em parte ou uma devolução sem a divergência escrita e sem a confirmação de que ficou também no duplicado. Uma entrega fechada não se reabre no telefone.</p></div>
+        <div><b>O que fica controlado</b><p>A divergência aparece no quadro no próprio dia, pelas palavras do motorista, e o cliente assinou por cima dela. E nasce a conta de paletes de cada cliente: quantas tem nossas e há quanto tempo.</p></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="momento entra">
+    <div class="tel"><div class="ecra"><div class="corpo">
+      <div class="tt" style="font-size:16px">Assinado nos dois lados</div>
+      <p style="margin:0 0 8px;color:var(--suave);font-size:10.5px">Supermercado B, Talatona. 16 caixas, factura 1005.</p>
+      <div class="cp v">Recebeu: Ana (armazém)</div>
+      <div class="rot">1. Quem recebeu assina aqui</div>
+      <div style="background:#fff;border:2px solid #e3d5dc;border-radius:13px;height:120px;margin-bottom:4px;position:relative"><svg viewBox="0 0 230 110" style="width:100%;height:100%"><path d="M22 78 C36 30 52 30 50 66 C48 92 70 40 84 52 C96 62 86 84 104 70 C118 58 122 40 134 62 C142 76 152 60 166 58 C182 56 190 70 208 50" fill="none" stroke="#2b1423" stroke-width="2.6" stroke-linecap="round"/><path d="M20 94 H210" stroke="#cdb8c3" stroke-width="1" stroke-dasharray="3 4"/></svg></div>
+      <p style="margin:0 0 9px;text-align:right;font-size:10px;color:var(--suave);font-weight:700">Limpar</p>
+      <div class="rot">2. Foto do duplicado da factura assinado</div>
+      <div class="ft"><u>✓</u><span><b>Duplicado fotografado</b><br>Com a assinatura e a divergência</span></div>
+      <div class="bt fx">Fechar esta entrega</div>
+    </div></div></div>
+    <div>
+      <div class="hora">6 · ANTES DE SAIR DO CLIENTE</div>
+      <h3>Assinar nos dois lados</h3>
+      <div class="tres">
+        <div><b>O cliente</b><p>Assina duas vezes: com o dedo no telefone do motorista e à caneta no duplicado da factura, que volta para a fábrica.</p></div>
+        <div><b>A aplicação</b><p>Não fecha uma entrega com mercadoria sem o nome de quem recebeu, a assinatura no telefone e a foto do duplicado assinado. As três ficam guardadas com a hora e a posição.</p></div>
+        <div><b>O que fica controlado</b><p>Cada entrega tem a prova nos dois lados e tu abres as duas no quadro. Se o papel se perder, a foto existe. Se o cliente contestar, a assinatura dele está lá.</p></div>
       </div>
     </div>
   </article>
@@ -327,7 +350,7 @@ footer{margin:92px 0 0;padding:36px 0 64px;border-top:3px solid var(--ameixa);co
       <div class="bt fx">Registar o abastecimento</div>
     </div></div></div>
     <div>
-      <div class="hora">6 · NA BOMBA, OU QUANDO ALGO CORRE MAL</div>
+      <div class="hora">7 · NA BOMBA, OU QUANDO ALGO CORRE MAL</div>
       <h3>Abastecer e ocorrências</h3>
       <div class="tres">
         <div><b>O motorista</b><p>Na bomba: litros, quilómetros, foto do talão e do painel. Numa avaria, acidente, multa ou estrada cortada: um botão, uma frase, uma foto.</p></div>
@@ -349,7 +372,7 @@ footer{margin:92px 0 0;padding:36px 0 64px;border-top:3px solid var(--ameixa);co
       <div class="bt fx">Entreguei a viatura</div>
     </div></div></div>
     <div>
-      <div class="hora">7 · AO FIM DO DIA, NO ARMAZÉM</div>
+      <div class="hora">8 · AO FIM DO DIA, NO ARMAZÉM</div>
       <h3>Fechar o dia</h3>
       <div class="tres">
         <div><b>O motorista</b><p>Vê o que, pelas contas dele, tem de voltar. Escreve as caixas e as paletes que entrega no armazém, os quilómetros finais, e fotografa o painel.</p></div>
@@ -381,7 +404,7 @@ footer{margin:92px 0 0;padding:36px 0 64px;border-top:3px solid var(--ameixa);co
       <div class="barra"><i style="width:40%"></i></div>
       <div><b>4 de 10</b> entregas, a última às 09:51</div>
       <dl><dt>Caixas</dt><dd>150 saíram, 54 entregues, 96 a voltar</dd><dt>Paletes</dt><dd>6 saíram, 2 deixadas, 1 recolhida, 5 a voltar</dd><dt>Combustível</dt><dd>62,4 litros</dd></dl>
-      <ul><li>Encomenda 6002: o motorista contou 2 caixas a menos do que o conferente</li><li>Entregou sem foto da guia assinada</li></ul>
+      <div style="color:#b3261e;font-weight:700;margin-top:10px">Loja E, Benfica já não chega dentro da janela: prevista às 09:20, fecha às 09:00</div><div>4 de 4 entregas assinadas nos dois lados · <u>Ver as provas de entrega</u></div><ul><li>Encomenda 6002: o motorista contou 2 caixas a menos do que o conferente</li><li>Supermercado B: 2 caixas de pão de forma amolgadas, voltaram na viatura (escrito também no duplicado)</li></ul>
     </div>
     <div class="cart">
       <div class="topo"><span class="t">LD-00-00-BB</span><span class="est" style="color:#b3261e">Fechado, a conta não bate</span></div>
@@ -401,7 +424,10 @@ footer{margin:92px 0 0;padding:36px 0 64px;border-top:3px solid var(--ameixa);co
       <tr><td>Caixas e paletes no regresso</td><td>O que saiu menos o que ficou nos clientes</td><td>Feito. Falta o conferente confirmar o que voltou</td></tr>
       <tr><td>Quilómetros do painel</td><td>O último registo da viatura e os quilómetros do GPS</td><td>Último registo: feito. GPS: a seguir</td></tr>
       <tr><td>Abastecimento</td><td>O ficheiro diário da Total</td><td>A seguir</td></tr>
-      <tr><td>Guia assinada</td><td>O comprovativo arquivado pelo Customer Service</td><td>No piloto</td></tr>
+      <tr><td>Entrega assinada pelo cliente</td><td>A assinatura no telefone e a foto do duplicado da factura assinado</td><td>Feito. Falta cruzar com o papel arquivado pelo Customer Service</td></tr>
+      <tr><td>Divergências</td><td>O que ficou escrito na app e no duplicado da factura</td><td>Feito</td></tr>
+      <tr><td>Hora prevista de chegada</td><td>A janela de entrega de cada ponto</td><td>Feito. Trânsito ao minuto do Google: a seguir</td></tr>
+      <tr><td>Tempo parado no cliente</td><td>As paragens do GPS e o tempo entre o «Cheguei» e o fecho</td><td>Feito. 10 clientes já com 3 ou mais visitas medidas</td></tr>
     </tbody>
   </table>
 </section>
@@ -451,7 +477,7 @@ footer{margin:92px 0 0;padding:36px 0 64px;border-top:3px solid var(--ameixa);co
     <ol class="dec">
       <li>O telefone é um por motorista. Leva-o para casa ou fica na fábrica ao fim do dia?</li>
       <li>O ajudante também regista, ou só o motorista?</li>
-      <li>A foto da guia assinada vale como comprovativo, ou o papel continua a ser a única prova para arquivo?</li>
+      <li>Quem pode assinar pelo cliente: só o responsável da recepção, ou quem estiver à porta?</li>
       <li>Os motoristas recebem dinheiro dos clientes? Se sim, a cobrança entra na app.</li>
       <li>As entregas por transportadora externa ficam de fora nesta fase?</li>
     </ol>
@@ -474,10 +500,10 @@ footer{margin:92px 0 0;padding:36px 0 64px;border-top:3px solid var(--ameixa);co
     <div>
       <h3>O que vem a seguir</h3>
       <ul class="lst falta">
-        <li>Hora prevista de chegada a cada cliente, com o trânsito.</li>
-        <li>Aviso no quadro quando uma entrega já não chega dentro da janela.</li>
-        <li>Tempo parado por cliente, para o comercial tratar dos mais lentos.</li>
-        <li>Carregar pela ordem da rota: a última entrega entra primeiro.</li>
+        <li>Trânsito ao minuto do Google na hora prevista. Hoje a conta usa a distância e a hora de ponta.</li>
+        <li>A posição da viatura no GPS a confirmar cada «Cheguei».</li>
+        <li>O abastecimento cruzado com o ficheiro diário da Total.</li>
+        <li>Um dia inteiro de ensaio num telefone, na mão de um motorista.</li>
       </ul>
     </div>
   </div>
