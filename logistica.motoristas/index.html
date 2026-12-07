@@ -299,7 +299,7 @@ footer{margin:92px 0 0;padding:36px 0 64px;border-top:3px solid var(--ameixa);co
         <div style="display:flex;justify-content:space-between;padding:2px 0"><span>Paletes que deixaste</span><b>2</b></div>
         <div style="display:flex;justify-content:space-between;padding:2px 0"><span>Paletes vazias que trouxeste</span><b>1</b></div>
       </div>
-      <div class="rot" style="margin-top:8px">O que não bateu com a factura</div>
+      <div class="rot" style="margin-top:8px;display:flex;justify-content:space-between;align-items:center"><span>O que não bateu</span><span style="border:1.5px solid #5B2A4A;border-radius:99px;padding:1px 7px;font-size:9px;letter-spacing:0;text-transform:none;color:#5B2A4A;background:#fff;white-space:nowrap"><i style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#CC5A08;margin-right:4px"></i>Falar</span></div>
       <div class="cp v" style="font-weight:600">2 caixas de pão de forma amolgadas, voltaram na viatura</div>
       <div class="lin" style="font-size:10.5px;align-items:center"><span class="num" style="border-radius:6px">✓</span><span>Escrevi a mesma divergência no duplicado da factura</span></div>
     </div></div></div>
@@ -307,8 +307,8 @@ footer{margin:92px 0 0;padding:36px 0 64px;border-top:3px solid var(--ameixa);co
       <div class="hora">5 · DEPOIS DE DESCARREGAR</div>
       <h3>Fechar a entrega</h3>
       <div class="tres">
-        <div><b>O motorista</b><p>Escolhe um de quatro desfechos. Escreve as caixas que ficaram, as paletes que deixou e as que trouxe. Se algo não bateu com a factura, escreve a divergência no telefone e escreve a mesma no duplicado.</p></div>
-        <div><b>A aplicação</b><p>Não fecha nenhuma entrega sem resposta: ou «Sem divergências», ou o que não bateu, escrito e confirmado no duplicado. Na entrega em parte e na devolução o texto é obrigatório. Uma entrega fechada não se reabre no telefone.</p></div>
+        <div><b>O motorista</b><p>Escolhe um de quatro desfechos. Escreve as caixas que ficaram, as paletes que deixou e as que trouxe. Se algo não bateu com a factura, escreve a divergência no telefone e escreve a mesma no duplicado. Com as mãos ocupadas não precisa do teclado: toca em «Falar», diz o que aconteceu e o telefone escreve.</p></div>
+        <div><b>A aplicação</b><p>Não fecha nenhuma entrega sem resposta: ou «Sem divergências», ou o que não bateu, escrito e confirmado no duplicado. O que o motorista diz em voz alta fica escrito palavra por palavra, à vista, para ele corrigir e para o cliente ler antes de assinar. Na entrega em parte e na devolução o texto é obrigatório. Uma entrega fechada não se reabre no telefone.</p></div>
         <div><b>O que fica controlado</b><p>A divergência aparece no quadro no próprio dia, pelas palavras do motorista, e o cliente assinou por cima dela. E nasce a conta de paletes de cada cliente: quantas tem nossas e há quanto tempo.</p></div>
       </div>
     </div>
@@ -377,7 +377,7 @@ footer{margin:92px 0 0;padding:36px 0 64px;border-top:3px solid var(--ameixa);co
       <div class="tres">
         <div><b>O motorista</b><p>Vê o que, pelas contas dele, tem de voltar. Escreve as caixas e as paletes que entrega no armazém, os quilómetros finais, e fotografa o painel.</p></div>
         <div><b>O conferente</b><p>Conta as caixas e as paletes que a viatura traz e regista em Carregamentos, sem ver o que o motorista declarou. A app faz a conta: se faltar uma caixa ou uma palete, o dia fecha na mesma e o aviso fica escrito.</p></div>
-        <div><b>O que fica controlado</b><p>No exemplo ao lado saíram 5 paletes, ficaram 2 no cliente e veio 1 vazia: deviam voltar 4 e voltaram 3. Falta uma, e sabe-se em que viatura, em que dia e com quem. Três números têm de bater: a conta do dia, o motorista e o conferente.</p></div>
+        <div><b>O que fica controlado</b><p>No exemplo ao lado saíram 5 paletes, ficaram 2 no cliente e veio 1 vazia: deviam voltar 4 e voltaram 3. Falta uma, que vale 5 000 Kz, e sabe-se em que viatura, em que dia e com quem. Três números têm de bater: a conta do dia, o motorista e o conferente.</p></div>
       </div>
     </div>
   </article>
@@ -412,7 +412,7 @@ footer{margin:92px 0 0;padding:36px 0 64px;border-top:3px solid var(--ameixa);co
       <div class="barra"><i style="width:100%"></i></div>
       <div><b>7 de 7</b> entregas, a última às 14:40</div>
       <dl><dt>Caixas</dt><dd>88 saíram, 86 entregues, 2 voltaram</dd><dt>Paletes</dt><dd>5 saíram, 2 deixadas, 1 recolhida, 3 voltaram</dd></dl>
-      <div>Regresso contado pelo conferente: 2 caixas, 3 paletes</div><ul><li>Paletes no regresso: o conferente contou 3, a conta diz que deviam voltar 4</li><li>Registou a 1 240 m do ponto de entrega</li></ul>
+      <div>Regresso contado pelo conferente: 2 caixas, 3 paletes</div><ul><li>Paletes no regresso: o conferente contou 3, a conta diz que deviam voltar 4</li><li>Falta 1 europalete (5 000 Kz)</li><li>Registou a 1 240 m do ponto de entrega</li></ul>
     </div>
   </div>
 
@@ -426,6 +426,8 @@ footer{margin:92px 0 0;padding:36px 0 64px;border-top:3px solid var(--ameixa);co
       <tr><td>Abastecimento</td><td>O ficheiro diário da Total</td><td>A seguir</td></tr>
       <tr><td>Entrega assinada pelo cliente</td><td>A assinatura no telefone e a foto do duplicado da factura assinado</td><td>Feito. Falta cruzar com o papel arquivado pelo Customer Service</td></tr>
       <tr><td>Divergências</td><td>O que ficou escrito na app e no duplicado da factura</td><td>Feito</td></tr>
+      <tr><td>Europaletes em cada cliente</td><td>As que ficaram menos as vazias que voltaram, entrega a entrega</td><td>Feito. O quadro mostra o saldo de cada cliente e o valor das que faltam</td></tr>
+      <tr><td>Horas de trabalho</td><td>O turno da viatura, de pegar nela a entregá-la</td><td>Feito e desligado. Liga-se ficha a ficha quando a app arrancar</td></tr>
       <tr><td>Hora prevista de chegada</td><td>A janela de entrega de cada ponto</td><td>Feito. Trânsito ao minuto do Google: a seguir</td></tr>
       <tr><td>Tempo parado no cliente</td><td>As paragens do GPS e o tempo entre o «Cheguei» e o fecho</td><td>Feito. 10 clientes já com 3 ou mais visitas medidas</td></tr>
     </tbody>
@@ -483,9 +485,9 @@ footer{margin:92px 0 0;padding:36px 0 64px;border-top:3px solid var(--ameixa);co
         <li>Pelo cliente assina o responsável que recebeu a encomenda.</li>
         <li>As entregas por transportadora externa ficam fora da app: o conferente regista-as e seguem o processo normal.</li>
         <li>A rota é a sugestão da app, acertada com o coordenador.</li>
-        <li>Os motoristas passam a ter o ponto contado pela app, como as promotoras.</li>
+        <li>Os motoristas passam a ter o ponto contado pela app, como as promotoras. Já está feito: conta o turno da viatura e fica desligado até a app arrancar.</li>
         <li>A compra e a gestão dos telefones (perda, avaria, troca) ficam com dois responsáveis já indicados, tu incluído.</li>
-        <li>As paletes que contam são as europaletes. Cada uma vale 5 000 Kz.</li>
+        <li>As paletes que contam são as europaletes. Cada uma vale 5 000 Kz, e o quadro já mostra esse valor nas que faltam.</li>
       </ul>
     </div>
     <ol class="dec">
@@ -497,7 +499,7 @@ footer{margin:92px 0 0;padding:36px 0 64px;border-top:3px solid var(--ameixa);co
     <div>
       <h3>E três listas</h3>
       <ul class="lst falta">
-        <li>Quem conduz e quem ajuda, nome a nome, para acertar as fichas.</li>
+        <li>Quem conduz e quem ajuda, nome a nome, para acertar as fichas. A app já mostra a mesma lista de motoristas no cais e no quadro.</li>
         <li>As janelas de entrega que já sabes de cor. Escrevem-se em Logística, Motoristas.</li>
         <li>Os clientes onde as paletes ficam, para começar a conta por eles.</li>
       </ul>
@@ -508,7 +510,7 @@ footer{margin:92px 0 0;padding:36px 0 64px;border-top:3px solid var(--ameixa);co
         <li>Trânsito ao minuto do Google na hora prevista. Hoje a conta usa a distância e a hora de ponta.</li>
         <li>A posição da viatura no GPS a confirmar cada «Cheguei».</li>
         <li>O abastecimento cruzado com o ficheiro diário da Total.</li>
-        <li>Um dia inteiro de ensaio num telefone, na mão de um motorista.</li>
+        <li>Um dia inteiro de ensaio num telefone, na mão de um motorista. É aí que se prova a assinatura com o dedo, a câmara e a voz.</li>
       </ul>
     </div>
   </div>
