@@ -260,7 +260,7 @@ footer{margin:92px 0 0;padding:36px 0 64px;border-top:3px solid var(--ameixa);co
       <h3>A rota do dia</h3>
       <div class="tres">
         <div><b>O motorista</b><p>Vê as entregas pela ordem em que as deve fazer e abre o Google Maps com as paragens todas e o trânsito do momento.</p></div>
-        <div><b>A aplicação</b><p>Ordena pela distância e põe à frente o cliente cuja janela fecha mais cedo. A janela e os dias de descarga vêm da ficha do cliente no PHC, todos os dias: 975 fichas têm a hora escrita e a aplicação lê 965; 1 004 têm os dias. Num dia em que o cliente não recebe, o motorista vê «Hoje não é dia de descarga». Calcula a hora prevista de chegada a cada um: a distância entre os pontos, a hora de ponta e 27 minutos parados por cliente, que é o que o GPS mediu em 97 visitas.</p></div>
+        <div><b>A aplicação</b><p>Ordena pela distância e põe à frente o cliente cuja janela fecha mais cedo. A janela e os dias de descarga vêm da ficha do cliente no PHC, todos os dias: 975 fichas têm a hora escrita e a aplicação lê 965; 1 004 têm os dias. No PHC a mesma janela está escrita de 448 maneiras; na aplicação aparece sempre igual, por exemplo «08:00 às 16:00, de segunda a sexta; 08:00 às 12:00 ao sábado». Num dia em que o cliente não recebe, o motorista vê «Hoje não é dia de descarga». Calcula a hora prevista de chegada a cada um: a distância entre os pontos, a hora de ponta e 27 minutos parados por cliente, que é o que o GPS mediu em 97 visitas.</p></div>
         <div><b>O que fica controlado</b><p>A rota deixa de estar na cabeça de cada um. Quando uma entrega já não chega antes de a janela fechar, o motorista vê a vermelho e tu vês no quadro, a tempo de ligar ao cliente.</p></div>
       </div>
     </div>
@@ -430,7 +430,7 @@ footer{margin:92px 0 0;padding:36px 0 64px;border-top:3px solid var(--ameixa);co
       <tr><td>O que conta em voz alta</td><td>O texto que o telefone escreveu e que o cliente leu antes de assinar</td><td>Feito. Falta provar num telefone a sério</td></tr>
       <tr><td>Europaletes em cada cliente</td><td>As que ficaram menos as vazias que voltaram, entrega a entrega</td><td>Feito. O quadro mostra o saldo de cada cliente e o valor das que faltam</td></tr>
       <tr><td>Horas de trabalho</td><td>O turno da viatura, de pegar nela a entregá-la</td><td>Feito e desligado. Liga-se ficha a ficha quando a app arrancar</td></tr>
-      <tr><td>Janela de descarga de cada cliente</td><td>A hora e os dias de descarga escritos na ficha do cliente no PHC</td><td>Feito. 124 dos 129 pontos de entrega já têm janela; antes eram 0. 23 fichas recebem menos de 5 dias por semana</td></tr>
+      <tr><td>Janela de descarga de cada cliente</td><td>A hora e os dias de descarga escritos na ficha do cliente no PHC</td><td>Feito. 124 dos 129 pontos de entrega já têm janela; antes eram 0. Todas aparecem escritas da mesma maneira, com o texto do PHC ao lado. 23 fichas recebem menos de 5 dias por semana</td></tr>
       <tr><td>Hora prevista de chegada</td><td>A janela de descarga de cada ponto</td><td>Feito. Trânsito ao minuto do Google: a seguir</td></tr>
       <tr><td>Tempo parado no cliente</td><td>As paragens do GPS e o tempo entre o «Cheguei» e o fecho</td><td>Feito. 10 clientes já com 3 ou mais visitas medidas</td></tr>
     </tbody>
@@ -503,7 +503,7 @@ footer{margin:92px 0 0;padding:36px 0 64px;border-top:3px solid var(--ameixa);co
       <h3>E três listas</h3>
       <ul class="lst falta">
         <li>Quem conduz e quem ajuda, nome a nome, para acertar as fichas. A app já mostra a mesma lista de motoristas no cais e no quadro.</li>
-        <li>As janelas e os dias de descarga que no PHC estão errados ou em falta. Há 37 fichas que dizem segunda a sexta nos dias e têm horas de sábado na janela: a aplicação segue as horas escritas. O que se corrige na ficha do cliente chega à aplicação no dia seguinte; uma excepção escreve-se em Logística, Motoristas, e manda sobre a do PHC.</li>
+        <li>As janelas e os dias de descarga que no PHC estão errados ou em falta. Há 37 fichas que dizem segunda a sexta nos dias e têm horas de sábado na janela: a aplicação segue as horas escritas. As fichas que a aplicação não consegue ler aparecem a vermelho em Logística, Motoristas, com o texto do PHC tal como está. O que se corrige na ficha do cliente chega à aplicação no dia seguinte; uma excepção escreve-se em Logística, Motoristas, e manda sobre a do PHC.</li>
         <li>Os clientes onde as paletes ficam, para começar a conta por eles.</li>
       </ul>
     </div>
