@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /equipa/
+Disallow: /qbdigitalos/
 
 Sitemap: https://quenteebom.com/sitemap.xml
