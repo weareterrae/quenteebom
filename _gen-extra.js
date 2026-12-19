@@ -89,6 +89,31 @@ const META = {
 const DESTAQUE = 'red-velvet-de-festa';
 const CHIPS = ['Todas', 'Angola', 'Bolos', 'Docinhos', 'Sobremesas', 'Sandes', 'Salgado', 'Sem forno', 'Rápido', 'Festa'];
 
+// Rubrica «Na Cozinha com o Joaquim»: um episódio por receita.
+// estreia = data e hora (UTC) em que o Reel sai nas redes; antes disso o vídeo fica escondido no site.
+// Vídeos leves (720p) em /assets/video/joaquim/epNN.mp4 + epNN.jpg
+const EPISODIOS = [
+  { n: 1,  slug: 'bolo-de-aniversario-de-chocolate', titulo: 'Bolo de Aniversário',            estreia: '2026-12-18T11:30:00Z' },
+  { n: 2,  slug: 'rabanadas-de-brioche',             titulo: 'Rabanadas de Brioche',           estreia: '2026-12-23T11:30:00Z' },
+  { n: 3,  slug: 'hamburguer-caseiro-a-angolana',    titulo: 'Hambúrguer à Angolana',          estreia: '2026-12-26T11:30:00Z' },
+  { n: 4,  slug: 'mini-sandes-de-festa',             titulo: 'Mini Sandes de Festa',           estreia: '2026-12-30T11:30:00Z' },
+  { n: 5,  slug: 'bolo-de-ananas-invertido',         titulo: 'Bolo de Ananás Invertido',       estreia: '2027-01-02T11:30:00Z' },
+  { n: 6,  slug: 'salame-de-chocolate',              titulo: 'Salame de Chocolate',            estreia: '2027-01-06T11:30:00Z' },
+  { n: 7,  slug: 'tosta-mista-de-domingo',           titulo: 'Tosta Mista de Domingo',         estreia: '2027-01-09T11:30:00Z' },
+  { n: 8,  slug: 'bolo-de-cenoura-com-chocolate',    titulo: 'Bolo de Cenoura com Chocolate',  estreia: '2027-01-13T11:30:00Z' },
+  { n: 9,  slug: 'club-sandwich-quente-e-bom',       titulo: 'Club Sandwich',                  estreia: '2027-01-16T11:30:00Z' },
+  { n: 10, slug: 'mousse-de-maracuja',               titulo: 'Taça de Maracujá',               estreia: '2027-01-20T11:30:00Z' },
+  { n: 11, slug: 'bifana-no-pao-fofo',               titulo: 'Bifana no Pão Fofo',             estreia: '2027-01-23T11:30:00Z' },
+  { n: 12, slug: 'bolo-formigueiro',                 titulo: 'Bolo Formigueiro',               estreia: '2027-01-27T11:30:00Z' },
+  { n: 13, slug: 'torrada-de-abacate-e-ovo',         titulo: 'Torrada de Abacate e Ovo',       estreia: '2027-01-30T11:30:00Z' },
+  { n: 14, slug: 'pizza-rapida-no-pao-super-fofo',   titulo: 'Pizza Rápida no Pão Super Fofo', estreia: '2027-02-03T11:30:00Z' },
+  { n: 15, slug: 'cachorro-quente-a-angolana',       titulo: 'Cachorro-Quente à Angolana',     estreia: '2027-02-06T11:30:00Z' },
+  { n: 16, slug: 'brigadeiros-classicos',            titulo: 'Brigadeiros Clássicos',          estreia: '2027-02-10T11:30:00Z' },
+  { n: 17, slug: 'red-velvet-de-festa',              titulo: 'Red Velvet de Festa',            estreia: '2027-02-13T11:30:00Z' },
+];
+const epNum = n => String(n).padStart(2, '0');
+const epData = iso => { const d = new Date(iso); return String(d.getUTCDate()).padStart(2, '0') + '/' + String(d.getUTCMonth() + 1).padStart(2, '0'); };
+
 const RECEITAS = [
   {
     slug: 'rabanadas-de-brioche', titulo: 'Rabanadas de Brioche',
@@ -1893,6 +1918,11 @@ ${headerHTML()}
 ${chips}
       </div>
     </div>
+    <a class="jq-strip" data-reveal href="/na-cozinha-com-o-joaquim/" style="display:flex;align-items:center;gap:18px;background:#5B2A4A;color:#fff;border-radius:20px;padding:18px 22px;margin:0 0 28px;text-decoration:none">
+      <img src="/assets/img/bento_face.jpg" alt="Joaquim" style="width:58px;height:58px;border-radius:50%;object-fit:cover;flex:none">
+      <span style="flex:1"><b style="display:block;font-family:var(--display);font-size:21px;color:var(--sun)">Na Cozinha com o Joaquim</b><span style="font-size:15px">Vê as receitas em vídeo. Episódio novo às quartas e aos sábados.</span></span>
+      <span style="font-weight:800;white-space:nowrap">Ver episódios →</span>
+    </a>
     <a class="rec-feat" data-reveal href="/receitas/${feat.slug}/">
       <div class="bd">
         <div class="eyebrow">⭐ Receita em destaque</div>
@@ -1969,6 +1999,119 @@ function recipeSchema(r) {
   const tt = isoDur(r.tempo); if (tt) obj.totalTime = tt;
   return `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
 }
+// ---------- Na Cozinha com o Joaquim ----------
+// mostra só o que já estreou nas redes (o resto fica escondido ou como «Estreia dd/mm»)
+const EP_GATE_JS = `<script>
+(function(){
+  var agora=Date.now();
+  [].forEach.call(document.querySelectorAll('[data-estreia]'),function(el){
+    var ja = agora >= Date.parse(el.getAttribute('data-estreia'));
+    if (el.hasAttribute('data-so-depois')) { if (ja) el.hidden=false; return; }
+    el.classList.toggle('ep-breve', !ja);
+    if (!ja) { var v=el.querySelector('video'); if (v) v.remove(); }
+  });
+  var q=document.getElementById('epUltimo');
+  if (q) {
+    var ok=[].filter.call(document.querySelectorAll('.ep-card[data-estreia]'),function(el){return !el.classList.contains('ep-breve');});
+    var u=ok[ok.length-1]; if (u) { var v=u.querySelector('video'); if (v) { var c=v.cloneNode(true); c.removeAttribute('preload'); q.appendChild(c); q.setAttribute('data-ep', u.getAttribute('data-ep')); } }
+  }
+})();
+</script>`;
+const EP_CSS = `<style>
+.rec-video{background:#5B2A4A;color:#fff;border-radius:22px;padding:18px;margin-bottom:22px}
+.rec-video b{display:block;font-family:var(--display);font-size:20px;color:var(--sun);margin:2px 4px 12px}
+.rec-video video{display:block;width:100%;max-width:360px;margin:0 auto;aspect-ratio:9/16;border-radius:14px;background:#2d1424}
+.rec-video a{display:block;text-align:center;margin-top:12px;color:#fff;font-weight:700;font-size:14px}
+.jq-hero{background:#5B2A4A;color:#fff;padding:120px 0 70px}
+.jq-hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.jq-hero h1{font-family:var(--display);font-size:clamp(40px,6vw,76px);line-height:1;margin:10px 0 18px;color:#fff}
+.jq-hero h1 span{color:var(--sun)}
+.jq-hero p{font-size:18px;max-width:520px;color:#f3e6ee}
+.jq-hero .eyebrow{color:var(--sun)}
+.jq-hero .quando{margin-top:22px;display:inline-block;background:var(--sun);color:#5B2A4A;font-weight:800;border-radius:999px;padding:9px 18px;font-size:14px}
+#epUltimo video{display:block;width:100%;max-width:340px;margin-left:auto;aspect-ratio:9/16;border-radius:22px;box-shadow:0 30px 60px rgba(0,0,0,.35);background:#2d1424}
+.ep-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:26px}
+.ep-card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.ep-card .med{position:relative;aspect-ratio:9/16;background:#5B2A4A}
+.ep-card video,.ep-card .med img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ep-card .bd{padding:14px 16px 18px}
+.ep-card .num{font-size:12px;letter-spacing:3px;font-weight:800;color:var(--orange-deep);text-transform:uppercase}
+.ep-card h3{font-family:var(--display);font-size:19px;line-height:1.15;margin:6px 0 10px;color:var(--ink)}
+.ep-card a{font-weight:700;font-size:14px;color:#5B2A4A}
+.ep-card .breve{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--sun);color:#5B2A4A;font-weight:800;border-radius:999px;padding:8px 16px;font-size:14px;white-space:nowrap}
+.ep-card.ep-breve .med img{filter:blur(6px) brightness(.7)}
+.ep-card.ep-breve .breve{display:block}
+.ep-card.ep-breve a{display:none}
+@media (max-width:820px){.jq-hero{padding:100px 0 50px}.jq-hero .wrap{grid-template-columns:1fr}#epUltimo video{margin:0 auto}}
+</style>`;
+function epVideoHTML(slug) {
+  const e = EPISODIOS.find(x => x.slug === slug);
+  if (!e) return '';
+  const nn = epNum(e.n);
+  return `
+      <div class="rec-video" data-estreia="${e.estreia}" data-so-depois hidden>
+        <b>Vê o Joaquim a fazer</b>
+        <video controls playsinline preload="none" poster="/assets/video/joaquim/ep${nn}.jpg" src="/assets/video/joaquim/ep${nn}.mp4"></video>
+        <a href="/na-cozinha-com-o-joaquim/">Todos os episódios de «Na Cozinha com o Joaquim» →</a>
+      </div>`;
+}
+function pagJoaquim() {
+  const cb = crumbs([{ name: 'Início', url: '/' }, { name: 'Receitas', url: '/receitas/' }, { name: 'Na Cozinha com o Joaquim' }]);
+  const cards = EPISODIOS.map(e => {
+    const nn = epNum(e.n);
+    return `      <div class="ep-card" data-reveal data-ep="${nn}" data-estreia="${e.estreia}">
+        <div class="med">
+          <img src="/assets/video/joaquim/ep${nn}.jpg" alt="Episódio ${e.n}: ${e.titulo}" loading="lazy">
+          <video controls playsinline preload="none" poster="/assets/video/joaquim/ep${nn}.jpg" src="/assets/video/joaquim/ep${nn}.mp4"></video>
+          <span class="breve">Estreia a ${epData(e.estreia)}</span>
+        </div>
+        <div class="bd">
+          <div class="num">Ep. ${nn}</div>
+          <h3>${e.titulo}</h3>
+          <a href="/receitas/${e.slug}/">Ver a receita →</a>
+        </div>
+      </div>`;
+  }).join('\n');
+  const desc = 'O Chef Joaquim cozinha com os produtos Quente e Bom. Um episódio novo todas as quartas e sábados, com a receita completa no site.';
+  return `<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+${headHTML('Na Cozinha com o Joaquim · Quente e Bom', desc, '/na-cozinha-com-o-joaquim/', '/assets/video/joaquim/ep01.jpg')}
+${cb.ld}
+${EP_CSS}
+</head>
+<body>
+${headerHTML()}
+<section class="jq-hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">A série da Quente e Bom</div>
+      <h1>Na Cozinha com o <span>Joaquim</span></h1>
+      <p>Receitas de um minuto com os nossos produtos. O Chef faz, tu repetes em casa. A receita completa de cada episódio está aqui no site.</p>
+      <span class="quando">Episódio novo às quartas e aos sábados</span>
+    </div>
+    <div id="epUltimo"></div>
+  </div>
+</section>
+<section class="sec" style="padding-top:56px;">
+  <div class="wrap">
+    ${cb.html}
+    <div class="strip-t"><h2>Todos os episódios</h2></div>
+    <div class="ep-grid">
+${cards}
+    </div>
+    <div style="margin-top:34px"><a class="btn btn-orange" href="/receitas/">Ver todas as receitas</a></div>
+  </div>
+</section>
+${footerHTML()}
+${EP_GATE_JS}
+<script src="/assets/js/analytics.js?v=3"></script>
+<script src="/assets/js/site.js?v=12"></script>
+<script src="/assets/js/bento.js?v=6"></script>
+</body>
+</html>
+`;
+}
 function pagReceita(r) {
   const ings = r.ingredientes.map(i => `        <li>${i}</li>`).join('\n');
   const passos = r.passos.map(([t, p]) => `        <li data-reveal><h4>${t}</h4><p>${p}</p></li>`).join('\n');
@@ -1989,7 +2132,7 @@ function pagReceita(r) {
 <head>
 ${headHTML(`${r.titulo} — Receitas Quente e Bom`, r.intro, `/receitas/${r.slug}/`, r.img)}
 ${recipeSchema(r)}
-${cb.ld}
+${cb.ld}${EPISODIOS.some(e => e.slug === r.slug) ? '\n' + EP_CSS : ''}
 </head>
 <body>
 ${headerHTML()}
@@ -2008,7 +2151,7 @@ ${headerHTML()}
   <div class="wrap">
   ${cb.html}
   <div class="rec-layout">
-    <div>
+    <div>${epVideoHTML(r.slug)}
       <div class="ing-card" data-reveal>
         <h2>Ingredientes</h2>
         <ul>
@@ -2044,7 +2187,7 @@ ${footerHTML()}
 <script src="/assets/js/analytics.js?v=3"></script>
 <script src="/assets/js/site.js?v=12"></script>
 <script src="/assets/js/bento.js?v=6"></script>
-<script>
+${EPISODIOS.some(e => e.slug === r.slug) ? EP_GATE_JS + '\n' : ''}<script>
 (function(){
   var LISTA=${listaJS};
   function toast(m){var t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2200);}
@@ -2127,6 +2270,11 @@ RECEITAS.forEach(r => {
   fs.writeFileSync(path.join(dir, 'index.html'), pagReceita(r), 'utf8');
   console.log(`receitas/${r.slug}/index.html`);
 });
+fs.mkdirSync(path.join(__dirname, 'na-cozinha-com-o-joaquim'), { recursive: true });
+fs.writeFileSync(path.join(__dirname, 'na-cozinha-com-o-joaquim', 'index.html'), pagJoaquim(), 'utf8');
+console.log('na-cozinha-com-o-joaquim/index.html — ' + EPISODIOS.length + ' episódios');
+const semReceita = EPISODIOS.filter(e => !RECEITAS.some(r => r.slug === e.slug)).map(e => e.slug);
+if (semReceita.length) console.log('AVISO episódios sem receita: ' + semReceita.join(', '));
 fs.mkdirSync(path.join(__dirname, 'dicas'), { recursive: true });
 fs.writeFileSync(path.join(__dirname, 'dicas', 'index.html'), pagDicas(), 'utf8');
 console.log('dicas/index.html — ' + DICAS.length + ' dicas');

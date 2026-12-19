@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Na Cozinha com o Joaquim · Quente e Bom</title>
+<meta name="description" content="O Chef Joaquim cozinha com os produtos Quente e Bom. Um episódio novo todas as quartas e sábados, com a receita completa no site.">
+<link rel="canonical" href="https://quenteebom.com/na-cozinha-com-o-joaquim/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Na Cozinha com o Joaquim · Quente e Bom">
+<meta property="og:description" content="O Chef Joaquim cozinha com os produtos Quente e Bom. Um episódio novo todas as quartas e sábados, com a receita completa no site.">
+<meta property="og:image" content="https://quenteebom.com/assets/video/joaquim/ep01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://quenteebom.com/assets/video/joaquim/ep01.jpg">
+<link rel="icon" type="image/png" href="/assets/logos/favicon.png?v=1">
+<link rel="stylesheet" href="/assets/css/qeb.css?v=9">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://quenteebom.com/"},{"@type":"ListItem","position":2,"name":"Receitas","item":"https://quenteebom.com/receitas/"},{"@type":"ListItem","position":3,"name":"Na Cozinha com o Joaquim"}]}</script>
+<style>
+.rec-video{background:#5B2A4A;color:#fff;border-radius:22px;padding:18px;margin-bottom:22px}
+.rec-video b{display:block;font-family:var(--display);font-size:20px;color:var(--sun);margin:2px 4px 12px}
+.rec-video video{display:block;width:100%;max-width:360px;margin:0 auto;aspect-ratio:9/16;border-radius:14px;background:#2d1424}
+.rec-video a{display:block;text-align:center;margin-top:12px;color:#fff;font-weight:700;font-size:14px}
+.jq-hero{background:#5B2A4A;color:#fff;padding:120px 0 70px}
+.jq-hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.jq-hero h1{font-family:var(--display);font-size:clamp(40px,6vw,76px);line-height:1;margin:10px 0 18px;color:#fff}
+.jq-hero h1 span{color:var(--sun)}
+.jq-hero p{font-size:18px;max-width:520px;color:#f3e6ee}
+.jq-hero .eyebrow{color:var(--sun)}
+.jq-hero .quando{margin-top:22px;display:inline-block;background:var(--sun);color:#5B2A4A;font-weight:800;border-radius:999px;padding:9px 18px;font-size:14px}
+#epUltimo video{display:block;width:100%;max-width:340px;margin-left:auto;aspect-ratio:9/16;border-radius:22px;box-shadow:0 30px 60px rgba(0,0,0,.35);background:#2d1424}
+.ep-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:26px}
+.ep-card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.ep-card .med{position:relative;aspect-ratio:9/16;background:#5B2A4A}
+.ep-card video,.ep-card .med img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ep-card .bd{padding:14px 16px 18px}
+.ep-card .num{font-size:12px;letter-spacing:3px;font-weight:800;color:var(--orange-deep);text-transform:uppercase}
+.ep-card h3{font-family:var(--display);font-size:19px;line-height:1.15;margin:6px 0 10px;color:var(--ink)}
+.ep-card a{font-weight:700;font-size:14px;color:#5B2A4A}
+.ep-card .breve{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--sun);color:#5B2A4A;font-weight:800;border-radius:999px;padding:8px 16px;font-size:14px;white-space:nowrap}
+.ep-card.ep-breve .med img{filter:blur(6px) brightness(.7)}
+.ep-card.ep-breve .breve{display:block}
+.ep-card.ep-breve a{display:none}
+@media (max-width:820px){.jq-hero{padding:100px 0 50px}.jq-hero .wrap{grid-template-columns:1fr}#epUltimo video{margin:0 auto}}
+</style>
+</head>
+<body>
+<header class="hdr solid" id="hdr">
+  <div class="wrap hrow">
+    <a href="/">
+      <img src="/assets/logos/logo_white_real.png" class="hlogo logo-w" alt="Quente e Bom">
+      <img src="/assets/logos/logo_color_trans.png" class="hlogo logo-c" alt="Quente e Bom">
+    </a>
+    <nav class="nav">
+      <a href="/produtos/">Produtos</a>
+      <a href="/profissional/">Profissional</a>
+      <a href="/receitas/">Receitas</a>
+      <a href="/dicas/">Dicas</a>
+      <a href="/recrutamento/">Carreiras</a>
+      <a href="/contacto/">Contactos</a>
+      <a href="#" class="cta" onclick="openBento();return false;">Falar com o Joaquim</a>
+    </nav>
+  </div>
+</header>
+<section class="jq-hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">A série da Quente e Bom</div>
+      <h1>Na Cozinha com o <span>Joaquim</span></h1>
+      <p>Receitas de um minuto com os nossos produtos. O Chef faz, tu repetes em casa. A receita completa de cada episódio está aqui no site.</p>
+      <span class="quando">Episódio novo às quartas e aos sábados</span>
+    </div>
+    <div id="epUltimo"></div>
+  </div>
+</section>
+<section class="sec" style="padding-top:56px;">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Onde estou"><ol><li><a href="/">Início</a></li><li><a href="/receitas/">Receitas</a></li><li><span aria-current="page">Na Cozinha com o Joaquim</span></li></ol></nav>
+    <div class="strip-t"><h2>Todos os episódios</h2></div>
+    <div class="ep-grid">
+      <div class="ep-card" data-reveal data-ep="01" data-estreia="2026-12-18T11:30:00Z">
+        <div class="med">
+          <img src="/assets/video/joaquim/ep01.jpg" alt="Episódio 1: Bolo de Aniversário" loading="lazy">
+          <video controls playsinline preload="none" poster="/assets/video/joaquim/ep01.jpg" src="/assets/video/joaquim/ep01.mp4"></video>
+          <span class="breve">Estreia a 18/12</span>
+        </div>
+        <div class="bd">
+          <div class="num">Ep. 01</div>
+          <h3>Bolo de Aniversário</h3>
+          <a href="/receitas/bolo-de-aniversario-de-chocolate/">Ver a receita →</a>
+        </div>
+      </div>
+      <div class="ep-card" data-reveal data-ep="02" data-estreia="2026-12-23T11:30:00Z">
+        <div class="med">
+          <img src="/assets/video/joaquim/ep02.jpg" alt="Episódio 2: Rabanadas de Brioche" loading="lazy">
+          <video controls playsinline preload="none" poster="/assets/video/joaquim/ep02.jpg" src="/assets/video/joaquim/ep02.mp4"></video>
+          <span class="breve">Estreia a 23/12</span>
+        </div>
+        <div class="bd">
+          <div class="num">Ep. 02</div>
+          <h3>Rabanadas de Brioche</h3>
+          <a href="/receitas/rabanadas-de-brioche/">Ver a receita →</a>
+        </div>
+      </div>
+      <div class="ep-card" data-reveal data-ep="03" data-estreia="2026-12-26T11:30:00Z">
+        <div class="med">
+          <img src="/assets/video/joaquim/ep03.jpg" alt="Episódio 3: Hambúrguer à Angolana" loading="lazy">
+          <video controls playsinline preload="none" poster="/assets/video/joaquim/ep03.jpg" src="/assets/video/joaquim/ep03.mp4"></video>
+          <span class="breve">Estreia a 26/12</span>
+        </div>
+        <div class="bd">
+          <div class="num">Ep. 03</div>
+          <h3>Hambúrguer à Angolana</h3>
+          <a href="/receitas/hamburguer-caseiro-a-angolana/">Ver a receita →</a>
+        </div>
+      </div>
+      <div class="ep-card" data-reveal data-ep="04" data-estreia="2026-12-30T11:30:00Z">
+        <div class="med">
+          <img src="/assets/video/joaquim/ep04.jpg" alt="Episódio 4: Mini Sandes de Festa" loading="lazy">
+          <video controls playsinline preload="none" poster="/assets/video/joaquim/ep04.jpg" src="/assets/video/joaquim/ep04.mp4"></video>
+          <span class="breve">Estreia a 30/12</span>
+        </div>
+        <div class="bd">
+          <div class="num">Ep. 04</div>
+          <h3>Mini Sandes de Festa</h3>
+          <a href="/receitas/mini-sandes-de-festa/">Ver a receita →</a>
+        </div>
+      </div>
+      <div class="ep-card" data-reveal data-ep="05" data-estreia="2027-01-02T11:30:00Z">
+        <div class="med">
+          <img src="/assets/video/joaquim/ep05.jpg" alt="Episódio 5: Bolo de Ananás Invertido" loading="lazy">
+          <video controls playsinline preload="none" poster="/assets/video/joaquim/ep05.jpg" src="/assets/video/joaquim/ep05.mp4"></video>
+          <span class="breve">Estreia a 02/01</span>
+        </div>
+        <div class="bd">
+          <div class="num">Ep. 05</div>
+          <h3>Bolo de Ananás Invertido</h3>
+          <a href="/receitas/bolo-de-ananas-invertido/">Ver a receita →</a>
+        </div>
+      </div>
+      <div class="ep-card" data-reveal data-ep="06" data-estreia="2027-01-06T11:30:00Z">
+        <div class="med">
+          <img src="/assets/video/joaquim/ep06.jpg" alt="Episódio 6: Salame de Chocolate" loading="lazy">
+          <video controls playsinline preload="none" poster="/assets/video/joaquim/ep06.jpg" src="/assets/video/joaquim/ep06.mp4"></video>
+          <span class="breve">Estreia a 06/01</span>
+        </div>
+        <div class="bd">
+          <div class="num">Ep. 06</div>
+          <h3>Salame de Chocolate</h3>
+          <a href="/receitas/salame-de-chocolate/">Ver a receita →</a>
+        </div>
+      </div>
+      <div class="ep-card" data-reveal data-ep="07" data-estreia="2027-01-09T11:30:00Z">
+        <div class="med">
+          <img src="/assets/video/joaquim/ep07.jpg" alt="Episódio 7: Tosta Mista de Domingo" loading="lazy">
+          <video controls playsinline preload="none" poster="/assets/video/joaquim/ep07.jpg" src="/assets/video/joaquim/ep07.mp4"></video>
+          <span class="breve">Estreia a 09/01</span>
+        </div>
+        <div class="bd">
+          <div class="num">Ep. 07</div>
+          <h3>Tosta Mista de Domingo</h3>
+          <a href="/receitas/tosta-mista-de-domingo/">Ver a receita →</a>
+        </div>
+      </div>
+      <div class="ep-card" data-reveal data-ep="08" data-estreia="2027-01-13T11:30:00Z">
+        <div class="med">
+          <img src="/assets/video/joaquim/ep08.jpg" alt="Episódio 8: Bolo de Cenoura com Chocolate" loading="lazy">
+          <video controls playsinline preload="none" poster="/assets/video/joaquim/ep08.jpg" src="/assets/video/joaquim/ep08.mp4"></video>
+          <span class="breve">Estreia a 13/01</span>
+        </div>
+        <div class="bd">
+          <div class="num">Ep. 08</div>
+          <h3>Bolo de Cenoura com Chocolate</h3>
+          <a href="/receitas/bolo-de-cenoura-com-chocolate/">Ver a receita →</a>
+        </div>
+      </div>
+      <div class="ep-card" data-reveal data-ep="09" data-estreia="2027-01-16T11:30:00Z">
+        <div class="med">
+          <img src="/assets/video/joaquim/ep09.jpg" alt="Episódio 9: Club Sandwich" loading="lazy">
+          <video controls playsinline preload="none" poster="/assets/video/joaquim/ep09.jpg" src="/assets/video/joaquim/ep09.mp4"></video>
+          <span class="breve">Estreia a 16/01</span>
+        </div>
+        <div class="bd">
+          <div class="num">Ep. 09</div>
+          <h3>Club Sandwich</h3>
+          <a href="/receitas/club-sandwich-quente-e-bom/">Ver a receita →</a>
+        </div>
+      </div>
+      <div class="ep-card" data-reveal data-ep="10" data-estreia="2027-01-20T11:30:00Z">
+        <div class="med">
+          <img src="/assets/video/joaquim/ep10.jpg" alt="Episódio 10: Taça de Maracujá" loading="lazy">
+          <video controls playsinline preload="none" poster="/assets/video/joaquim/ep10.jpg" src="/assets/video/joaquim/ep10.mp4"></video>
+          <span class="breve">Estreia a 20/01</span>
+        </div>
+        <div class="bd">
+          <div class="num">Ep. 10</div>
+          <h3>Taça de Maracujá</h3>
+          <a href="/receitas/mousse-de-maracuja/">Ver a receita →</a>
+        </div>
+      </div>
+      <div class="ep-card" data-reveal data-ep="11" data-estreia="2027-01-23T11:30:00Z">
+        <div class="med">
+          <img src="/assets/video/joaquim/ep11.jpg" alt="Episódio 11: Bifana no Pão Fofo" loading="lazy">
+          <video controls playsinline preload="none" poster="/assets/video/joaquim/ep11.jpg" src="/assets/video/joaquim/ep11.mp4"></video>
+          <span class="breve">Estreia a 23/01</span>
+        </div>
+        <div class="bd">
+          <div class="num">Ep. 11</div>
+          <h3>Bifana no Pão Fofo</h3>
+          <a href="/receitas/bifana-no-pao-fofo/">Ver a receita →</a>
+        </div>
+      </div>
+      <div class="ep-card" data-reveal data-ep="12" data-estreia="2027-01-27T11:30:00Z">
+        <div class="med">
+          <img src="/assets/video/joaquim/ep12.jpg" alt="Episódio 12: Bolo Formigueiro" loading="lazy">
+          <video controls playsinline preload="none" poster="/assets/video/joaquim/ep12.jpg" src="/assets/video/joaquim/ep12.mp4"></video>
+          <span class="breve">Estreia a 27/01</span>
+        </div>
+        <div class="bd">
+          <div class="num">Ep. 12</div>
+          <h3>Bolo Formigueiro</h3>
+          <a href="/receitas/bolo-formigueiro/">Ver a receita →</a>
+        </div>
+      </div>
+      <div class="ep-card" data-reveal data-ep="13" data-estreia="2027-01-30T11:30:00Z">
+        <div class="med">
+          <img src="/assets/video/joaquim/ep13.jpg" alt="Episódio 13: Torrada de Abacate e Ovo" loading="lazy">
+          <video controls playsinline preload="none" poster="/assets/video/joaquim/ep13.jpg" src="/assets/video/joaquim/ep13.mp4"></video>
+          <span class="breve">Estreia a 30/01</span>
+        </div>
+        <div class="bd">
+          <div class="num">Ep. 13</div>
+          <h3>Torrada de Abacate e Ovo</h3>
+          <a href="/receitas/torrada-de-abacate-e-ovo/">Ver a receita →</a>
+        </div>
+      </div>
+      <div class="ep-card" data-reveal data-ep="14" data-estreia="2027-02-03T11:30:00Z">
+        <div class="med">
+          <img src="/assets/video/joaquim/ep14.jpg" alt="Episódio 14: Pizza Rápida no Pão Super Fofo" loading="lazy">
+          <video controls playsinline preload="none" poster="/assets/video/joaquim/ep14.jpg" src="/assets/video/joaquim/ep14.mp4"></video>
+          <span class="breve">Estreia a 03/02</span>
+        </div>
+        <div class="bd">
+          <div class="num">Ep. 14</div>
+          <h3>Pizza Rápida no Pão Super Fofo</h3>
+          <a href="/receitas/pizza-rapida-no-pao-super-fofo/">Ver a receita →</a>
+        </div>
+      </div>
+      <div class="ep-card" data-reveal data-ep="15" data-estreia="2027-02-06T11:30:00Z">
+        <div class="med">
+          <img src="/assets/video/joaquim/ep15.jpg" alt="Episódio 15: Cachorro-Quente à Angolana" loading="lazy">
+          <video controls playsinline preload="none" poster="/assets/video/joaquim/ep15.jpg" src="/assets/video/joaquim/ep15.mp4"></video>
+          <span class="breve">Estreia a 06/02</span>
+        </div>
+        <div class="bd">
+          <div class="num">Ep. 15</div>
+          <h3>Cachorro-Quente à Angolana</h3>
+          <a href="/receitas/cachorro-quente-a-angolana/">Ver a receita →</a>
+        </div>
+      </div>
+      <div class="ep-card" data-reveal data-ep="16" data-estreia="2027-02-10T11:30:00Z">
+        <div class="med">
+          <img src="/assets/video/joaquim/ep16.jpg" alt="Episódio 16: Brigadeiros Clássicos" loading="lazy">
+          <video controls playsinline preload="none" poster="/assets/video/joaquim/ep16.jpg" src="/assets/video/joaquim/ep16.mp4"></video>
+          <span class="breve">Estreia a 10/02</span>
+        </div>
+        <div class="bd">
+          <div class="num">Ep. 16</div>
+          <h3>Brigadeiros Clássicos</h3>
+          <a href="/receitas/brigadeiros-classicos/">Ver a receita →</a>
+        </div>
+      </div>
+      <div class="ep-card" data-reveal data-ep="17" data-estreia="2027-02-13T11:30:00Z">
+        <div class="med">
+          <img src="/assets/video/joaquim/ep17.jpg" alt="Episódio 17: Red Velvet de Festa" loading="lazy">
+          <video controls playsinline preload="none" poster="/assets/video/joaquim/ep17.jpg" src="/assets/video/joaquim/ep17.mp4"></video>
+          <span class="breve">Estreia a 13/02</span>
+        </div>
+        <div class="bd">
+          <div class="num">Ep. 17</div>
+          <h3>Red Velvet de Festa</h3>
+          <a href="/receitas/red-velvet-de-festa/">Ver a receita →</a>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:34px"><a class="btn btn-orange" href="/receitas/">Ver todas as receitas</a></div>
+  </div>
+</section>
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <div style="max-width:280px;">
+        <img src="/assets/logos/logo_white_real.png" class="ft-logo" alt="Quente e Bom">
+        <p style="color:#c9b6a2;font-size:14px;">Todos os dias, uma delícia. Feito em Angola desde 2012.</p>
+      </div>
+      <div class="ft-col"><h2 class="ft-h5">Produtos</h2>
+        <a href="/pao/">Pão</a><a href="/cakes/">Cakes</a><a href="/bolos-da-avo/">Bolos da Avó</a><a href="/biscoitos/">Biscoitos</a><a href="/snacks/">Snacks</a><a href="/tostas/">Tostas</a><a href="/ingredientes/">Ingredientes</a>
+      </div>
+      <div class="ft-col"><h2 class="ft-h5">Marca</h2>
+        <a href="/quem-somos/">A nossa história</a><a href="/receitas/">Receitas</a><a href="/dicas/">Dicas e sugestões</a><a href="/profissional/">Área Profissional</a><a href="/recrutamento/">Carreiras</a><a href="/contacto/">Contactos</a><a href="/onde-comprar/">Onde comprar</a>
+      </div>
+      <div class="ft-col"><h2 class="ft-h5">Contactos</h2>
+        <p>Fábrica · Estrada do Calumbo/Zango,<br>Viana Park, Viana — Luanda</p>
+        <a href="/contacto/">Fale connosco</a>
+        <a href="https://www.instagram.com/quenteebom/" target="_blank" rel="noopener">Instagram · @quenteebom</a>
+        <a href="https://www.facebook.com/quenteebomangola" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+    <div class="ft-bot">© 2026 Doce, Quente e Bom · Feito em Angola 🇦🇴</div>
+  </div>
+</footer>
+<script>
+(function(){
+  var agora=Date.now();
+  [].forEach.call(document.querySelectorAll('[data-estreia]'),function(el){
+    var ja = agora >= Date.parse(el.getAttribute('data-estreia'));
+    if (el.hasAttribute('data-so-depois')) { if (ja) el.hidden=false; return; }
+    el.classList.toggle('ep-breve', !ja);
+    if (!ja) { var v=el.querySelector('video'); if (v) v.remove(); }
+  });
+  var q=document.getElementById('epUltimo');
+  if (q) {
+    var ok=[].filter.call(document.querySelectorAll('.ep-card[data-estreia]'),function(el){return !el.classList.contains('ep-breve');});
+    var u=ok[ok.length-1]; if (u) { var v=u.querySelector('video'); if (v) { var c=v.cloneNode(true); c.removeAttribute('preload'); q.appendChild(c); q.setAttribute('data-ep', u.getAttribute('data-ep')); } }
+  }
+})();
+</script>
+<script src="/assets/js/analytics.js?v=3"></script>
+<script src="/assets/js/site.js?v=12"></script>
+<script src="/assets/js/bento.js?v=6"></script>
+</body>
+</html>
