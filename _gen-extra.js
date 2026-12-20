@@ -110,6 +110,8 @@ const EPISODIOS = [
   { n: 15, slug: 'cachorro-quente-a-angolana',       titulo: 'Cachorro-Quente à Angolana',     estreia: '2027-02-06T11:30:00Z' },
   { n: 16, slug: 'brigadeiros-classicos',            titulo: 'Brigadeiros Clássicos',          estreia: '2027-02-10T11:30:00Z' },
   { n: 17, slug: 'red-velvet-de-festa',              titulo: 'Red Velvet de Festa',            estreia: '2027-02-13T11:30:00Z' },
+  { n: 18, slug: 'croissant-misto-tostado',          titulo: 'Croissant Misto Tostado',        estreia: '2027-02-17T11:30:00Z' },
+  { n: 19, slug: 'bolo-de-laranja-com-calda',        titulo: 'Bolo de Laranja com Calda',      estreia: '2027-02-20T11:30:00Z' },
 ];
 const epNum = n => String(n).padStart(2, '0');
 const epData = iso => { const d = new Date(iso); return String(d.getUTCDate()).padStart(2, '0') + '/' + String(d.getUTCMonth() + 1).padStart(2, '0'); };
