@@ -118,6 +118,10 @@ const EPISODIOS = [
   { n: 23, slug: 'cheesecake-de-limao-sem-forno',    titulo: 'Cheesecake de Limão sem Forno',   estreia: '2027-03-06T11:30:00Z' },
   { n: 24, slug: 'sandes-de-atum-cremoso',           titulo: 'Sandes de Atum Cremoso',          estreia: '2027-03-10T11:30:00Z' },
   { n: 25, slug: 'bolo-marmore-caseiro',             titulo: 'Bolo Mármore Caseiro',            estreia: '2027-03-13T11:30:00Z' },
+  { n: 26, slug: 'prego-em-pao-artesanal',           titulo: 'Prego em Pão Artesanal',          estreia: '2027-03-17T11:30:00Z' },
+  { n: 27, slug: 'banoffee-a-angolana',              titulo: 'Banoffee à Angolana',             estreia: '2027-03-20T11:30:00Z' },
+  { n: 28, slug: 'sandes-de-ovo-no-multicereais',    titulo: 'Sandes de Ovo no Multicereais',   estreia: '2027-03-24T11:30:00Z' },
+  { n: 29, slug: 'pao-de-lo-recheado-da-pastelaria', titulo: 'Pão de Ló Recheado',              estreia: '2027-03-27T11:30:00Z' },
 ];
 const epNum = n => String(n).padStart(2, '0');
 const epData = iso => { const d = new Date(iso); return String(d.getUTCDate()).padStart(2, '0') + '/' + String(d.getUTCMonth() + 1).padStart(2, '0'); };
