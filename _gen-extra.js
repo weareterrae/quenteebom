@@ -116,6 +116,8 @@ const EPISODIOS = [
   { n: 21, slug: 'bolo-de-bolacha-de-ginguba',       titulo: 'Bolo de Bolacha de Ginguba',      estreia: '2027-02-27T11:30:00Z' },
   { n: 22, slug: 'mousse-de-mucua',                  titulo: 'Mousse de Múcua',                 estreia: '2027-03-03T11:30:00Z' },
   { n: 23, slug: 'cheesecake-de-limao-sem-forno',    titulo: 'Cheesecake de Limão sem Forno',   estreia: '2027-03-06T11:30:00Z' },
+  { n: 24, slug: 'sandes-de-atum-cremoso',           titulo: 'Sandes de Atum Cremoso',          estreia: '2027-03-10T11:30:00Z' },
+  { n: 25, slug: 'bolo-marmore-caseiro',             titulo: 'Bolo Mármore Caseiro',            estreia: '2027-03-13T11:30:00Z' },
 ];
 const epNum = n => String(n).padStart(2, '0');
 const epData = iso => { const d = new Date(iso); return String(d.getUTCDate()).padStart(2, '0') + '/' + String(d.getUTCMonth() + 1).padStart(2, '0'); };
